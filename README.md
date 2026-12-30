@@ -1,6 +1,6 @@
 # AI Usage Widget
 
-Cross-platform **desktop widget** (Windows, macOS, Linux) and **Android home screen widget** for monitoring AI quotas, reset countdowns, token totals, and API-equivalent spend in one glanceable place.
+Cross-platform **KDE Plasma 6 desktop/panel widget**, **Windows / macOS / Linux desktop widget**, and **Android home screen widget** for monitoring AI quotas, reset countdowns, token totals, and API-equivalent spend in one glanceable place.
 
 ## Features
 
@@ -10,7 +10,11 @@ Cross-platform **desktop widget** (Windows, macOS, Linux) and **Android home scr
   - **Claude Code (`~/.claude/projects`)**: Directly scans local Claude Code JSONL transcripts with request deduplication.
   - **Direct Cloud APIs**: Optional built-in support for **OpenRouter** (`/api/v1/credits` + `/api/v1/key`), **Anthropic Admin** (`/v1/organizations/cost_report`), **OpenAI Admin** (`/v1/organization/costs`), and **Custom JSON endpoints**.
   - **Remote PC Bridge (`bridge/`)**: Lightweight HTTP/JSON bridge so your Android phone or secondary laptop/Mac/Windows PC can mirror your primary machine's live subscription quotas over LAN or Tailscale.
-- **Desktop Widget (`desktop/`)**
+- **KDE Plasma 6 Widget (`plasmoid/`)** *(CachyOS, Arch, Fedora KDE, Kubuntu, openSUSE, etc.)*
+  - Native `Plasma/Applet` (`com.cwnts.aiusage`) that drops directly onto your KDE desktop or panel via **Add Widgets... -> AI Usage**.
+  - Zero background daemon needed (self-contained collector for T3 Code, Codex CLI, Claude Code, OpenRouter, Anthropic, OpenAI, and remote bridge).
+  - Defaults to **Crimson Noir (Black & Red)** with 9 selectable themes including **Plasma Native**, 1-click theme switcher, opacity slider, compact panel pill + desktop card, and 7-day stacked bar chart.
+- **Desktop Widget (`desktop/`)** *(Windows, macOS, and non-KDE Linux distros)*
   - Frameless translucent widget + system tray / macOS menu bar status summary.
   - Compact quota cards or expanded view with a **7-day stacked activity bar chart** and top models.
   - **Black & Red default theme (`Crimson Noir`)** plus **9 built-in themes** (`Crimson Noir`, `Black & Red Glass`, `OLED Void`, `Obsidian Glass`, `Cyber Neon`, `Matrix Emerald`, `Terminal Amber`, `Paper Light`, and `Auto System`) with a 1-click theme switcher in the header and tray menu.
@@ -25,6 +29,7 @@ Cross-platform **desktop widget** (Windows, macOS, Linux) and **Android home scr
 
 Pre-built binaries are published on the [GitHub Releases](https://github.com/cwnts/ai-usage-widget/releases) page:
 
+- **KDE Plasma 6 (Linux)**: `ai-usage-plasma6.plasmoid`
 - **Windows (x64)**: `AI-Usage-Widget-Setup-win-x64.exe` (installer) or `AI-Usage-Widget-Portable-win-x64.exe`
 - **macOS (Apple Silicon & Intel)**: `AI-Usage-Widget-macOS-arm64.dmg` / `AI-Usage-Widget-macOS-x64.dmg` (or `.zip`)
 - **Linux**: `AI-Usage-Widget-linux-x86_64.AppImage`, `AI-Usage-Widget-linux-amd64.deb`, `AI-Usage-Widget-linux-x64.tar.gz`, `AI-Usage-Widget-linux-arm64.tar.gz`
@@ -32,7 +37,19 @@ Pre-built binaries are published on the [GitHub Releases](https://github.com/cwn
 
 ---
 
-## Building from Source
+## Building & Installing from Source
+
+### KDE Plasma 6 Widget (`plasmoid/`)
+
+Requires **KDE Plasma 6** and **Python 3**.
+
+```bash
+./plasmoid/install.sh
+# Or install the downloaded release package directly:
+kpackagetool6 -t Plasma/Applet -i ai-usage-plasma6.plasmoid
+```
+
+Then right-click your KDE Desktop or Panel → **Add Widgets...** → search **AI Usage**.
 
 ### Desktop Widget (`desktop/`)
 

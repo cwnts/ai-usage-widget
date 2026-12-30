@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="theme" type="string">
+      <default>crimson</default>
+    </entry>
+    <entry name="opacity" type="int">
+      <default>96</default>
+    </entry>
+    <entry name="showRemaining" type="bool">
+      <default>false</default>
+    </entry>
+    <entry name="showSpend" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="showChart" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="refreshSeconds" type="int">
+      <default>60</default>
+    </entry>
+  </group>
+  <group name="Sources">
+    <entry name="enableLocalT3" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="enableLocalCodex" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="enableLocalClaude" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="bridgeUrl" type="string">
+      <default></default>
+    </entry>
+    <entry name="bridgeToken" type="string">
+      <default></default>
+    </entry>
+    <entry name="openRouterKey" type="string">
+      <default></default>
+    </entry>
+    <entry name="anthropicAdminKey" type="string">
+      <default></default>
+    </entry>
+    <entry name="openAiAdminKey" type="string">
+      <default></default>
+    </entry>
+    <entry name="customJsonUrl" type="string">
+      <default></default>
+    </entry>
+    <entry name="customJsonToken" type="string">
+      <default></default>
+    </entry>
+  </group>
+</kcfg>

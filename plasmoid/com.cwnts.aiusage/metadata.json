@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Cwnts"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Live AI quotas, reset countdowns, token totals, and spend for Codex, Claude, Antigravity, OpenRouter, OpenAI, and Anthropic.",
+        "EnabledByDefault": true,
+        "Icon": "utilities-system-monitor",
+        "Id": "com.cwnts.aiusage",
+        "License": "MIT",
+        "Name": "AI Usage",
+        "Version": "1.2.0",
+        "Website": "https://github.com/cwnts/ai-usage-widget"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

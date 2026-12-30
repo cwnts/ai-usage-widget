@@ -27,8 +27,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Run bridge unit tests
-        run: python3 -m unittest discover -s bridge -v
+      - name: Run bridge & plasmoid unit tests
+        run: |
+          python3 -m unittest discover -s bridge -v
+          python3 -m unittest discover -s plasmoid -v
+          chmod +x plasmoid/build.sh
+          ./plasmoid/build.sh
 
       - name: Install & test desktop app
         working-directory: desktop

@@ -5,6 +5,8 @@ desktop/*.log
 
 # Android build outputs & local keystores
 android/build/
+plasmoid/build/
+*.plasmoid
 *.apk
 *.aab
 *.keystore
