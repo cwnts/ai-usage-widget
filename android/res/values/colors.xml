@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="you_bg">#F6F8FC</color>
+    <color name="you_bg_stroke">#DCE3F0</color>
+    <color name="you_pill">#EBF0FA</color>
+    <color name="you_text">#0F172A</color>
+    <color name="you_muted">#52607A</color>
+    <color name="you_accent">#2563EB</color>
+</resources>

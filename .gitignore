@@ -1,0 +1,25 @@
+# Node / Electron
+node_modules/
+desktop/dist/
+desktop/*.log
+
+# Android build outputs & local keystores
+android/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local runtime secrets / caches
+.token
+cache-*.json
+config.json
+
+# OS files
+.DS_Store
+Thumbs.db

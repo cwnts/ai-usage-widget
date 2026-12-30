@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Usage</string>
+    <string name="settings_title">AI Usage Setup</string>
+    <string name="widget_dashboard_name">AI Usage Dashboard</string>
+    <string name="widget_dashboard_desc">Codex, Claude, Antigravity &amp; API quotas, reset timers, and daily spend.</string>
+    <string name="widget_strip_name">AI Limits Strip</string>
+    <string name="widget_strip_desc">Compact bar showing live session &amp; weekly limits across AI providers.</string>
+</resources>
