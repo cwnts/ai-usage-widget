@@ -122,7 +122,7 @@ public final class WidgetRenderer {
             views.setViewVisibility(STRIP_IDS[i], View.VISIBLE);
             views.setInt(STRIP_IDS[i], "setBackgroundResource", pal.pillBgRes);
             ProviderUsage p = snap.providers.get(i);
-            int pColor = FormatUtil.parseColorSafe(p.accentHex, pal.accent);
+            int pColor = WidgetTheme.providerColor(pal, p.id, FormatUtil.parseColorSafe(p.accentHex, pal.accent));
             views.setTextViewText(STRIP_NAMES[i], shortProviderName(p.name));
             views.setTextColor(STRIP_NAMES[i], pal.textPrimary);
 
@@ -227,7 +227,7 @@ public final class WidgetRenderer {
             }
             views.setViewVisibility(ROW_IDS[i], View.VISIBLE);
             ProviderUsage p = snap.providers.get(i);
-            int pColor = FormatUtil.parseColorSafe(p.accentHex, pal.accent);
+            int pColor = WidgetTheme.providerColor(pal, p.id, FormatUtil.parseColorSafe(p.accentHex, pal.accent));
             views.setTextViewText(ROW_NAMES[i], shortProviderName(p.name));
             views.setTextColor(ROW_NAMES[i], pal.textPrimary);
 
@@ -290,7 +290,7 @@ public final class WidgetRenderer {
             views.setInt(CARD_IDS[i], "setBackgroundResource", pal.pillBgRes);
 
             ProviderUsage p = snap.providers.get(i);
-            int pColor = FormatUtil.parseColorSafe(p.accentHex, pal.accent);
+            int pColor = WidgetTheme.providerColor(pal, p.id, FormatUtil.parseColorSafe(p.accentHex, pal.accent));
             views.setTextViewText(CARD_NAMES[i], shortProviderName(p.name));
             views.setTextColor(CARD_NAMES[i], pal.textPrimary);
 

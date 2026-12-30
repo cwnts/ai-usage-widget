@@ -57,13 +57,49 @@ function effectiveUsed(w) {
   return Math.max(0, Math.min(100, Number(w.usedPercent) || 0));
 }
 
-function barColor(used, accent) {
-  if (used >= 95) return "#EF4444";
-  if (used >= 75) return "#F59E0B";
-  return accent || "#60A5FA";
+const THEMES = [
+  ["crimson", "Crimson Noir"],
+  ["bloodglass", "Black & Red Glass"],
+  ["oled", "OLED Void"],
+  ["glass", "Obsidian Glass"],
+  ["cyber", "Cyber Neon"],
+  ["emerald", "Matrix Emerald"],
+  ["amber", "Terminal Amber"],
+  ["light", "Paper Light"],
+  ["auto", "Auto System"],
+];
+
+function themeMonoPalette(theme) {
+  if (theme === "crimson" || theme === "bloodglass") {
+    return { codex: "#EF233C", claude: "#FB7185", antigravity: "#DC2626", other: "#F43F5E", dot: "#EF233C" };
+  }
+  if (theme === "emerald") {
+    return { codex: "#10B981", claude: "#34D399", antigravity: "#059669", other: "#6EE7B7", dot: "#10B981" };
+  }
+  if (theme === "amber") {
+    return { codex: "#F59E0B", claude: "#FBBF24", antigravity: "#D97706", other: "#FCD34D", dot: "#F59E0B" };
+  }
+  if (theme === "cyber") {
+    return { codex: "#22D3EE", claude: "#E879F9", antigravity: "#818CF8", other: "#38BDF8", dot: "#22D3EE" };
+  }
+  return null;
 }
 
-function providerColor(id) {
+function barColor(used, accent, theme) {
+  const mono = themeMonoPalette(theme);
+  if (used >= 95) return mono ? "#FF1E38" : "#EF4444";
+  if (used >= 75) return mono ? "#F97316" : "#F59E0B";
+  return mono ? mono.codex : (accent || "#60A5FA");
+}
+
+function providerColor(id, theme) {
+  const mono = themeMonoPalette(theme);
+  if (mono) {
+    if (id === "codex") return mono.codex;
+    if (id === "claude" || id === "claudeAgent") return mono.claude;
+    if (id === "antigravity") return mono.antigravity;
+    return mono.other;
+  }
   if (id === "codex") return "#10B981";
   if (id === "claude" || id === "claudeAgent") return "#E87A54";
   if (id === "antigravity") return "#60A5FA";
@@ -97,7 +133,7 @@ function pickCardWindows(p, expanded) {
 
 function applyThemeAndFlags(cfg) {
   if (!cfg) return;
-  document.body.className = `theme-${cfg.theme || "glass"}${cfg.lockPosition ? " locked" : ""}`;
+  document.body.className = `theme-${cfg.theme || "crimson"}${cfg.lockPosition ? " locked" : ""}`;
   $("btn-pin").classList.toggle("active", Boolean(cfg.alwaysOnTop));
   $("btn-lock").classList.toggle("active", Boolean(cfg.lockPosition));
   $("btn-expand").classList.toggle("active", Boolean(cfg.expanded));
@@ -159,16 +195,18 @@ function render() {
     return;
   }
 
+  const theme = currentConfig.theme || "crimson";
   const showRem = Boolean(currentConfig.showRemaining);
   for (const p of currentSnap.providers) {
     const card = document.createElement("div");
     card.className = "card";
+    const pCol = providerColor(p.id, theme);
 
     const head = document.createElement("div");
     head.className = "card-head";
     const pDot = document.createElement("span");
     pDot.className = "prov-dot";
-    pDot.style.background = p.accent || providerColor(p.id);
+    pDot.style.background = pCol;
     const pName = document.createElement("span");
     pName.className = "prov-name";
     pName.textContent = p.name;
@@ -205,7 +243,7 @@ function render() {
         const fill = document.createElement("div");
         fill.className = "bar-fill";
         fill.style.width = `${showRem ? Math.max(0, 100 - used) : used}%`;
-        fill.style.background = barColor(used, p.accent || providerColor(p.id));
+        fill.style.background = barColor(used, pCol, theme);
         track.appendChild(fill);
 
         row.append(meta, track);
@@ -220,7 +258,7 @@ function render() {
       const fill = document.createElement("div");
       fill.className = "bar-fill";
       fill.style.width = "100%";
-      fill.style.background = p.accent || providerColor(p.id);
+      fill.style.background = pCol;
       track.appendChild(fill);
       row.appendChild(track);
       card.appendChild(row);
@@ -272,7 +310,7 @@ function renderExpandedChart() {
         const seg = document.createElement("div");
         seg.className = "day-seg";
         seg.style.height = `${Math.max(4, (val / maxUsd) * 100)}%`;
-        seg.style.background = providerColor(prov);
+        seg.style.background = providerColor(prov, currentConfig.theme || "crimson");
         stack.appendChild(seg);
       }
     } else if (d.costUsd > 0.005) {
@@ -318,7 +356,7 @@ async function openSettings() {
   $("in-openai").value = currentConfig.openAiAdminKey || "";
   $("in-custom-url").value = currentConfig.customJsonUrl || "";
   $("in-custom-token").value = currentConfig.customJsonToken || "";
-  $("sel-theme").value = currentConfig.theme || "glass";
+  $("sel-theme").value = currentConfig.theme || "crimson";
   $("sel-refresh").value = String(currentConfig.refreshSeconds || 60);
   const op = Math.round((Number(currentConfig.opacity) || 0.96) * 100);
   $("in-opacity").value = String(op);
@@ -345,6 +383,15 @@ async function closeSettings(restoreCompactIfNeeded = false) {
   }
   render();
 }
+
+$("btn-theme").addEventListener("click", async () => {
+  const cur = (currentConfig && currentConfig.theme) || "crimson";
+  const idx = THEMES.findIndex(([k]) => k === cur);
+  const [nextKey, nextLabel] = THEMES[(idx + 1) % THEMES.length];
+  currentConfig = await window.aiUsageApi.setWindowPrefs({ theme: nextKey });
+  render();
+  $("status-sub").textContent = nextLabel;
+});
 
 $("btn-expand").addEventListener("click", async () => {
   const next = !Boolean(currentConfig && currentConfig.expanded);

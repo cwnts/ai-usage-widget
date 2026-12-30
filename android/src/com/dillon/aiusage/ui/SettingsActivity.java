@@ -28,6 +28,7 @@ import com.dillon.aiusage.data.UsageRepository;
 import com.dillon.aiusage.model.UsageModels.UsageSnapshot;
 import com.dillon.aiusage.sync.UsageSyncJobService;
 import com.dillon.aiusage.widget.WidgetActionReceiver;
+import com.dillon.aiusage.widget.WidgetTheme;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -46,10 +47,26 @@ public class SettingsActivity extends Activity {
     private TextView tvTestResult;
 
     private static final String[] THEME_KEYS = {
-            PrefsStore.THEME_YOU, PrefsStore.THEME_OLED, PrefsStore.THEME_GLASS, PrefsStore.THEME_LIGHT
+            PrefsStore.THEME_CRIMSON,
+            PrefsStore.THEME_BLOODGLASS,
+            PrefsStore.THEME_OLED,
+            PrefsStore.THEME_GLASS,
+            PrefsStore.THEME_CYBER,
+            PrefsStore.THEME_EMERALD,
+            PrefsStore.THEME_AMBER,
+            PrefsStore.THEME_YOU,
+            PrefsStore.THEME_LIGHT
     };
     private static final String[] THEME_LABELS = {
-            "Material You (Dynamic)", "Obsidian OLED", "Frosted Glass", "Clean Light"
+            "Crimson Noir (Black & Red)",
+            "Black & Red Glass",
+            "OLED Void",
+            "Obsidian Glass",
+            "Cyber Neon",
+            "Matrix Emerald",
+            "Terminal Amber",
+            "Material You (Dynamic)",
+            "Clean Light"
     };
     private static final int[] INTERVAL_MINS = {15, 30, 60, 0};
     private static final String[] INTERVAL_LABELS = {
@@ -65,16 +82,14 @@ public class SettingsActivity extends Activity {
             appWidgetId = extras.getInt(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         }
 
-        boolean isNight = (getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        cBg = isNight ? getColor(android.R.color.system_neutral1_900) : getColor(android.R.color.system_neutral1_50);
-        cCard = isNight ? getColor(android.R.color.system_neutral2_800) : 0xFFFFFFFF;
-        cInner = isNight ? getColor(android.R.color.system_neutral2_700) : getColor(android.R.color.system_neutral2_100);
-        cText = getColor(R.color.you_text);
-        cMuted = getColor(R.color.you_muted);
-        cAccent = getColor(R.color.you_accent);
-
         PrefsStore prefs = new PrefsStore(this);
+        WidgetTheme.Palette pal = WidgetTheme.resolve(this, prefs.getWidgetTheme());
+        cBg = pal.appBg;
+        cCard = pal.appCard;
+        cInner = pal.appInner;
+        cText = pal.textPrimary;
+        cMuted = pal.textMuted;
+        cAccent = pal.accent;
 
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(cBg);

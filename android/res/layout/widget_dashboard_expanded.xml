@@ -3,7 +3,7 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg_you"
+    android:background="@drawable/widget_bg_crimson"
     android:orientation="vertical"
     android:paddingLeft="14dp"
     android:paddingTop="12dp"
@@ -30,7 +30,7 @@
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:text="AI Usage"
-            android:textColor="@color/you_text"
+            android:textColor="#FFF1F2"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -43,7 +43,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Live"
-            android:textColor="@color/you_muted"
+            android:textColor="#FDA4AF"
             android:textSize="11sp" />
 
         <TextView
@@ -54,7 +54,7 @@
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:text="$21.90 · 34.4M tok"
-            android:textColor="@color/you_accent"
+            android:textColor="#EF233C"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -80,7 +80,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/pill_bg_you"
+            android:background="@drawable/pill_bg_crimson"
             android:orientation="vertical"
             android:padding="8dp">
             <TextView android:id="@+id/c0_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="1" android:textColor="@color/you_text" android:textSize="12sp" android:textStyle="bold" />
@@ -104,7 +104,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:background="@drawable/pill_bg_you"
+            android:background="@drawable/pill_bg_crimson"
             android:orientation="vertical"
             android:padding="8dp">
             <TextView android:id="@+id/c1_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="1" android:textColor="@color/you_text" android:textSize="12sp" android:textStyle="bold" />
@@ -128,7 +128,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:background="@drawable/pill_bg_you"
+            android:background="@drawable/pill_bg_crimson"
             android:orientation="vertical"
             android:padding="8dp">
             <TextView android:id="@+id/c2_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="1" android:textColor="@color/you_text" android:textSize="12sp" android:textStyle="bold" />
@@ -152,7 +152,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:background="@drawable/pill_bg_you"
+            android:background="@drawable/pill_bg_crimson"
             android:orientation="vertical"
             android:padding="8dp"
             android:visibility="gone">
@@ -178,7 +178,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:layout_weight="1"
-        android:background="@drawable/pill_bg_you"
+        android:background="@drawable/pill_bg_crimson"
         android:orientation="vertical"
         android:padding="8dp">
 
@@ -194,7 +194,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
                 android:text="7-Day Activity"
-                android:textColor="@color/you_text"
+                android:textColor="#FFF1F2"
                 android:textSize="11sp"
                 android:textStyle="bold" />
             <TextView
@@ -203,7 +203,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:text="$877 · $5.18k cached"
-                android:textColor="@color/you_muted"
+                android:textColor="#FDA4AF"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -223,7 +223,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Models: gpt-6.3-astra · gemini-4-neon"
-            android:textColor="@color/you_muted"
+            android:textColor="#FDA4AF"
             android:textSize="10sp" />
     </LinearLayout>
 </LinearLayout>

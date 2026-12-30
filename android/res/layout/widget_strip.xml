@@ -3,7 +3,7 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg_you"
+    android:background="@drawable/widget_bg_crimson"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingLeft="10dp"
@@ -16,7 +16,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:background="@drawable/pill_bg_you"
+        android:background="@drawable/pill_bg_crimson"
         android:orientation="vertical"
         android:padding="6dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_weight="1"
-        android:background="@drawable/pill_bg_you"
+        android:background="@drawable/pill_bg_crimson"
         android:orientation="vertical"
         android:padding="6dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
@@ -48,7 +48,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_weight="1"
-        android:background="@drawable/pill_bg_you"
+        android:background="@drawable/pill_bg_crimson"
         android:orientation="vertical"
         android:padding="6dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
@@ -64,7 +64,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_weight="1"
-        android:background="@drawable/pill_bg_you"
+        android:background="@drawable/pill_bg_crimson"
         android:orientation="vertical"
         android:padding="6dp"
         android:visibility="gone">
@@ -83,7 +83,7 @@
         android:fontFamily="sans-serif-medium"
         android:maxLines="1"
         android:text="$21.9"
-        android:textColor="@color/you_accent"
+        android:textColor="#EF233C"
         android:textSize="11sp"
         android:textStyle="bold" />
 

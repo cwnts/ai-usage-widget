@@ -1,4 +1,31 @@
-:root {
+:root,
+body.theme-crimson {
+  --bg-shell: #060608;
+  --border-shell: rgba(239, 35, 60, 0.42);
+  --bg-card: #100c10;
+  --border-card: rgba(239, 35, 60, 0.22);
+  --text-main: #fff1f2;
+  --text-muted: #fda4af;
+  --accent: #ef233c;
+  --track: rgba(239, 35, 60, 0.16);
+  --input-bg: #0b0709;
+  --shadow-shell: 0 12px 30px rgba(239, 35, 60, 0.18), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+body.theme-bloodglass {
+  --bg-shell: rgba(8, 6, 9, 0.84);
+  --border-shell: rgba(239, 35, 60, 0.45);
+  --bg-card: rgba(239, 35, 60, 0.08);
+  --border-card: rgba(239, 35, 60, 0.22);
+  --text-main: #fff1f2;
+  --text-muted: #fda4af;
+  --accent: #ff2e4c;
+  --track: rgba(255, 255, 255, 0.10);
+  --input-bg: rgba(10, 6, 8, 0.65);
+  --shadow-shell: 0 10px 28px rgba(239, 35, 60, 0.16), 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-glass {
   --bg-shell: rgba(15, 19, 28, 0.86);
   --border-shell: rgba(255, 255, 255, 0.12);
   --bg-card: rgba(255, 255, 255, 0.06);
@@ -8,6 +35,7 @@
   --accent: #60a5fa;
   --track: rgba(255, 255, 255, 0.12);
   --input-bg: rgba(0, 0, 0, 0.35);
+  --shadow-shell: 0 10px 28px rgba(0, 0, 0, 0.32);
 }
 
 body.theme-oled {
@@ -20,6 +48,46 @@ body.theme-oled {
   --accent: #60a5fa;
   --track: #232a3b;
   --input-bg: #0c1018;
+  --shadow-shell: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-cyber {
+  --bg-shell: rgba(9, 9, 20, 0.90);
+  --border-shell: rgba(34, 211, 238, 0.38);
+  --bg-card: rgba(34, 211, 238, 0.07);
+  --border-card: rgba(232, 121, 249, 0.22);
+  --text-main: #ecfeff;
+  --text-muted: #a5b4fc;
+  --accent: #22d3ee;
+  --track: rgba(255, 255, 255, 0.12);
+  --input-bg: rgba(6, 7, 16, 0.72);
+  --shadow-shell: 0 10px 28px rgba(34, 211, 238, 0.15);
+}
+
+body.theme-emerald {
+  --bg-shell: #060b08;
+  --border-shell: rgba(16, 185, 129, 0.38);
+  --bg-card: #0c1611;
+  --border-card: rgba(16, 185, 129, 0.20);
+  --text-main: #ecfdf5;
+  --text-muted: #6ee7b7;
+  --accent: #10b981;
+  --track: rgba(16, 185, 129, 0.15);
+  --input-bg: #08110d;
+  --shadow-shell: 0 10px 28px rgba(16, 185, 129, 0.14);
+}
+
+body.theme-amber {
+  --bg-shell: #0b0905;
+  --border-shell: rgba(245, 158, 11, 0.40);
+  --bg-card: #141008;
+  --border-card: rgba(245, 158, 11, 0.22);
+  --text-main: #fffbeb;
+  --text-muted: #fcd34d;
+  --accent: #f59e0b;
+  --track: rgba(245, 158, 11, 0.16);
+  --input-bg: #0e0b05;
+  --shadow-shell: 0 10px 28px rgba(245, 158, 11, 0.14);
 }
 
 body.theme-light {
@@ -32,6 +100,20 @@ body.theme-light {
   --accent: #2563eb;
   --track: rgba(15, 23, 42, 0.14);
   --input-bg: #ffffff;
+  --shadow-shell: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+body.theme-auto {
+  --bg-shell: rgba(15, 19, 28, 0.88);
+  --border-shell: rgba(255, 255, 255, 0.12);
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --border-card: rgba(255, 255, 255, 0.07);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --track: rgba(255, 255, 255, 0.12);
+  --input-bg: rgba(0, 0, 0, 0.35);
+  --shadow-shell: 0 10px 28px rgba(0, 0, 0, 0.32);
 }
 
 @media (prefers-color-scheme: light) {
@@ -45,6 +127,7 @@ body.theme-light {
     --accent: #2563eb;
     --track: rgba(15, 23, 42, 0.14);
     --input-bg: #ffffff;
+    --shadow-shell: 0 10px 28px rgba(0, 0, 0, 0.18);
   }
 }
 
@@ -77,7 +160,7 @@ body {
   border: 1px solid var(--border-shell);
   border-radius: 18px;
   backdrop-filter: blur(18px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--shadow-shell, 0 10px 28px rgba(0, 0, 0, 0.32));
   padding: 10px 12px;
   overflow: hidden;
 }

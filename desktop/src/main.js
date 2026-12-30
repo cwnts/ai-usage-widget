@@ -18,7 +18,7 @@ const DEFAULT_CONFIG = {
   enableLocalT3: true,
   enableLocalCodex: true,
   enableLocalClaude: true,
-  theme: "glass", // "glass" | "oled" | "light" | "auto"
+  theme: "crimson", // "crimson" | "bloodglass" | "glass" | "oled" | "cyber" | "emerald" | "amber" | "light" | "auto"
   showRemaining: false,
   showSpend: true,
   expanded: false,
@@ -211,6 +211,17 @@ function rebuildTrayMenu() {
   if (!tray) return;
   const cfg = loadConfig();
   const visible = mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible();
+  const themes = [
+    ["crimson", "Crimson Noir (Black & Red)"],
+    ["bloodglass", "Black & Red Glass"],
+    ["oled", "OLED Void"],
+    ["glass", "Obsidian Glass"],
+    ["cyber", "Cyber Neon"],
+    ["emerald", "Matrix Emerald"],
+    ["amber", "Terminal Amber"],
+    ["light", "Paper Light"],
+    ["auto", "Auto System"],
+  ];
   const menu = Menu.buildFromTemplate([
     {
       label: visible ? "Hide Widget" : "Show Widget",
@@ -223,6 +234,19 @@ function rebuildTrayMenu() {
         }
         rebuildTrayMenu();
       },
+    },
+    {
+      label: "Theme",
+      submenu: themes.map(([key, label]) => ({
+        label,
+        type: "radio",
+        checked: (cfg.theme || "crimson") === key,
+        click: () => {
+          saveConfig({ ...loadConfig(), theme: key });
+          rebuildTrayMenu();
+          broadcastCurrent();
+        },
+      })),
     },
     {
       label: "Always on Top",

@@ -13,10 +13,10 @@ Cross-platform **desktop widget** (Windows, macOS, Linux) and **Android home scr
 - **Desktop Widget (`desktop/`)**
   - Frameless translucent widget + system tray / macOS menu bar status summary.
   - Compact quota cards or expanded view with a **7-day stacked activity bar chart** and top models.
-  - Themes: **Obsidian Glass**, **OLED Void**, **Paper Light**, and **Auto System**.
+  - **Black & Red default theme (`Crimson Noir`)** plus **9 built-in themes** (`Crimson Noir`, `Black & Red Glass`, `OLED Void`, `Obsidian Glass`, `Cyber Neon`, `Matrix Emerald`, `Terminal Amber`, `Paper Light`, and `Auto System`) with a 1-click theme switcher in the header and tray menu.
   - Always-on-top toggle, position lock, adjustable opacity, `% used` / `% remaining` toggle, and Launch at Login.
 - **Android Widget (`android/`)**
-  - Native Material You home screen widgets (`4×2` resizable dashboard + `4×1` compact strip).
+  - Native home screen widgets (`4×2` resizable dashboard + `4×1` compact strip) defaulting to **Black & Red (`Crimson Noir`)** with **9 selectable themes** including **Material You (Dynamic)**.
   - Live local reset countdowns and offline snapshot caching when away from home Wi-Fi.
 
 ---

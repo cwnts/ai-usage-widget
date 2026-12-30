@@ -459,14 +459,14 @@ def render_dashboard_html(payload: dict[str, Any], deep_link: str, port: int) ->
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Usage Bridge — {html.escape(payload['hostName'])}</title>
 <style>
-body{{font-family:system-ui,-apple-system,sans-serif;background:#0d1017;color:#eef2ff;max-width:620px;margin:24px auto;padding:0 16px}}
-.card{{background:#161b26;border:1px solid #262f42;border-radius:16px;padding:16px;margin:12px 0}}
+body{{font-family:system-ui,-apple-system,sans-serif;background:#060608;color:#fff1f2;max-width:620px;margin:24px auto;padding:0 16px}}
+.card{{background:#100c10;border:1px solid rgba(239,35,60,.28);border-radius:16px;padding:16px;margin:12px 0}}
 .row{{display:flex;align-items:center;gap:8px;margin-bottom:6px}}
 .dot{{width:10px;height:10px;border-radius:50%;display:inline-block}}
-.sub{{color:#94a3b8;font-size:13px}}
+.sub{{color:#fda4af;font-size:13px}}
 .wins{{font-size:14px;margin:6px 0}}
-.btn{{display:inline-block;background:#3b82f6;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600;margin-top:8px}}
-code{{background:#0b0e14;padding:3px 6px;border-radius:6px;font-size:12px;word-break:break-all}}
+.btn{{display:inline-block;background:#ef233c;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600;margin-top:8px}}
+code{{background:#0b0709;padding:3px 6px;border-radius:6px;font-size:12px;word-break:break-all}}
 </style></head><body>
 <h2>AI Usage Bridge ({html.escape(payload['hostName'])})</h2>
 <p class="sub">Status: {html.escape(payload['sourceStatus'])} · Port {port} · Today ({html.escape(summary['todayTimeZone'])}): ${summary['todayCostUsd']:.2f} · 7d: ${summary['weekCostUsd']:.2f}</p>

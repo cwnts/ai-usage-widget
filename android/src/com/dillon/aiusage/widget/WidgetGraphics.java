@@ -145,7 +145,7 @@ public final class WidgetGraphics {
                         double val = entry.getValue();
                         if (val <= 0.0) continue;
                         float segH = Math.max(2f, (float) ((val / maxUsd) * (chartH - 4f)));
-                        barPaint.setColor(colorForProvider(entry.getKey(), pal.accent));
+                        barPaint.setColor(WidgetTheme.providerColor(pal, entry.getKey(), pal.accent));
                         float segTop = Math.max(topPad, curBottom - segH);
                         c.drawRoundRect(new RectF(left, segTop, right, curBottom), radius * 0.7f, radius * 0.7f, barPaint);
                         curBottom = segTop - 1.5f;

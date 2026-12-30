@@ -3,7 +3,7 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg_you"
+    android:background="@drawable/widget_bg_crimson"
     android:orientation="vertical"
     android:paddingLeft="12dp"
     android:paddingTop="10dp"
@@ -30,7 +30,7 @@
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:text="AI Usage"
-            android:textColor="@color/you_text"
+            android:textColor="#FFF1F2"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -43,7 +43,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Live"
-            android:textColor="@color/you_muted"
+            android:textColor="#FDA4AF"
             android:textSize="11sp" />
 
         <TextView
@@ -54,7 +54,7 @@
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:text="$21.90"
-            android:textColor="@color/you_accent"
+            android:textColor="#EF233C"
             android:textSize="11sp"
             android:textStyle="bold" />
 

@@ -40,6 +40,7 @@ import com.dillon.aiusage.widget.DashboardWidgetProvider;
 import com.dillon.aiusage.widget.StripWidgetProvider;
 import com.dillon.aiusage.widget.WidgetActionReceiver;
 import com.dillon.aiusage.widget.WidgetGraphics;
+import com.dillon.aiusage.widget.WidgetTheme;
 
 import java.time.LocalDate;
 import java.time.format.TextStyle;
@@ -59,6 +60,8 @@ public class MainActivity extends Activity {
     private UsageSnapshot currentSnap;
 
     private int cBg, cCard, cInner, cText, cMuted, cAccent, cTrack;
+    private WidgetTheme.Palette activePalette;
+    private ScrollView rootScroll;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,6 +69,7 @@ public class MainActivity extends Activity {
         resolveColors();
 
         ScrollView scroll = new ScrollView(this);
+        rootScroll = scroll;
         scroll.setBackgroundColor(cBg);
         scroll.setFillViewport(true);
 
@@ -144,6 +148,9 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resolveColors();
+        if (rootScroll != null) {
+            rootScroll.setBackgroundColor(cBg);
+        }
         if (currentSnap != null) {
             renderSnapshot(currentSnap);
         }
@@ -333,7 +340,7 @@ public class MainActivity extends Activity {
 
     private View buildProviderCard(ProviderUsage p, boolean showRem, long nowMs) {
         LinearLayout card = makeCard();
-        int pColor = FormatUtil.parseColorSafe(p.accentHex, cAccent);
+        int pColor = WidgetTheme.providerColor(activePalette, p.id, FormatUtil.parseColorSafe(p.accentHex, cAccent));
 
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
@@ -520,15 +527,15 @@ public class MainActivity extends Activity {
     }
 
     private void resolveColors() {
-        boolean isNight = (getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        cBg = isNight ? getColor(android.R.color.system_neutral1_900) : getColor(android.R.color.system_neutral1_50);
-        cCard = isNight ? getColor(android.R.color.system_neutral2_800) : 0xFFFFFFFF;
-        cInner = isNight ? getColor(android.R.color.system_neutral2_700) : getColor(android.R.color.system_neutral2_100);
-        cText = getColor(R.color.you_text);
-        cMuted = getColor(R.color.you_muted);
-        cAccent = getColor(R.color.you_accent);
-        cTrack = isNight ? 0xFF334155 : 0xFFCBD5E1;
+        PrefsStore prefs = new PrefsStore(this);
+        activePalette = WidgetTheme.resolve(this, prefs.getWidgetTheme());
+        cBg = activePalette.appBg;
+        cCard = activePalette.appCard;
+        cInner = activePalette.appInner;
+        cText = activePalette.textPrimary;
+        cMuted = activePalette.textMuted;
+        cAccent = activePalette.accent;
+        cTrack = activePalette.barTrack;
     }
 
     private int dp(int v) {
@@ -615,7 +622,7 @@ public class MainActivity extends Activity {
                         for (Map.Entry<String, Double> e : d.byProvider.entrySet()) {
                             if (e.getValue() <= 0.0) continue;
                             float sh = Math.max(dp(2), (float) ((e.getValue() / maxUsd) * chartH));
-                            barPaint.setColor(WidgetGraphics.colorForProvider(e.getKey(), cAccent));
+                            barPaint.setColor(WidgetTheme.providerColor(activePalette, e.getKey(), cAccent));
                             float segTop = Math.max(topPad, curBot - sh);
                             canvas.drawRoundRect(new RectF(l, segTop, rr, curBot), r * 0.6f, r * 0.6f, barPaint);
                             curBot = segTop - dp(1);

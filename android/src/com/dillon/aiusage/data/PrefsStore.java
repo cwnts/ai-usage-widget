@@ -7,9 +7,14 @@ import android.net.Uri;
 public final class PrefsStore {
     private static final String PREFS_NAME = "ai_usage_prefs";
 
+    public static final String THEME_CRIMSON = "crimson";
+    public static final String THEME_BLOODGLASS = "bloodglass";
     public static final String THEME_YOU = "you";
     public static final String THEME_OLED = "oled";
     public static final String THEME_GLASS = "glass";
+    public static final String THEME_CYBER = "cyber";
+    public static final String THEME_EMERALD = "emerald";
+    public static final String THEME_AMBER = "amber";
     public static final String THEME_LIGHT = "light";
 
     private final SharedPreferences prefs;
@@ -27,7 +32,7 @@ public final class PrefsStore {
     public String getCustomJsonUrl() { return prefs.getString("custom_json_url", ""); }
     public String getCustomJsonToken() { return prefs.getString("custom_json_token", ""); }
 
-    public String getWidgetTheme() { return prefs.getString("widget_theme", THEME_YOU); }
+    public String getWidgetTheme() { return prefs.getString("widget_theme", THEME_CRIMSON); }
     public boolean isShowRemaining() { return prefs.getBoolean("show_remaining", false); }
     public boolean isShowSpendOnWidget() { return prefs.getBoolean("show_spend_widget", true); }
     public int getRefreshMinutes() { return prefs.getInt("refresh_minutes", 30); }
